@@ -502,7 +502,7 @@ digits, black-key shading, area-chart fill) is plain ASCII as a result.
 Three locations, kept in sync manually — same shape as every other
 JSFX tool in this setup, no build script:
 
-1. **`~/Downloads/MidiLog/`** — the working repo, own git history. Edit
+1. **`~/Claude/MidiLog/`** — the working repo, own git history. Edit
    here.
 2. **`~/.config/REAPER/Effects/tjingboem/MidiLog/`** — the live copy
    REAPER actually loads `MidiLog.jsfx` from. Needs a `cp` after every
@@ -524,7 +524,7 @@ JSFX tool in this setup, no build script:
 Note that the copy under `Effects/` is itself a **separate git clone**
 with no remote, and has drifted — it sits several commits behind and
 carries uncommitted state of its own. Treat it as an install target, not
-a working copy; `~/Downloads/MidiLog` is the real one.
+a working copy; `~/Claude/MidiLog` is the real one.
 
 Copying by hand is a **deliberate choice, not an oversight** (tjingboem,
 29 Aug 2026). A symlink from `Effects/` back to the repo would end the
