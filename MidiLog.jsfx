@@ -363,7 +363,7 @@ log_active ?
 // ======================================================================
 @gfx 400 800
 // casrya: scale up based on assigned gfx_ext_retina value which is 1.75 for 175% scaling
-gfx_setfont(1, "Consolas", 16 * gfx_ext_retina);
+gfx_setfont(1, "Courier New", 15 * gfx_ext_retina);   // 28 Nov 2026: was "Consolas" 16: Consolas exists on Windows only (and with Office on a Mac); Courier New is a fixed-width font on Windows and macOS, and Linux maps it to Liberation Mono. 15 x 0.6 em ~ the width of Consolas 16 x 0.55 em, so the columns keep their width
 
 // ======================================================================
 
