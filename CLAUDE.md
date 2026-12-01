@@ -138,7 +138,7 @@ before clicking Export — fixed 8 Aug 2026.)
 3. `Log_Export.lua`'s background loop notices the counter change on
    its next cycle, reads the text back out, appends the ASCII diagrams
    (see below), and writes the combined result to
-   `<REAPER resource path>/MidiLogExports/midilog_<timestamp>.txt`.
+   `<project folder>/MidiLogExports/midilog_<timestamp>.txt` (since 1 Dec 2026; REAPER's resource folder when the project has no folder yet).
 4. A message box pops up with the exact path (clickable OK, not just a
    console line — this is the actual confirmation that something
    happened).
@@ -535,7 +535,7 @@ symlink again.
 
 ### What an export writes
 
-Each Export produces two files in `<REAPER resource path>/MidiLogExports/`:
+Each Export produces two files in `<project folder>/MidiLogExports/` (since 1 Dec 2026; before that the resource folder):
 
 - `midilog_YYYYMMDD_HHMMSS.txt` — the raw log plus the ASCII diagrams
 - `midilog_YYYYMMDD_HHMMSS.html` — the same capture as a drawing
@@ -978,3 +978,6 @@ stand-in test. Whether any of tjingboem's own current gear sends
 Active Sensing is unconfirmed as of this writing -- worth checking
 before this feature is built, not discovering as a surprise blocker
 during testing.
+
+## Exports go into the project's folder (1 Dec 2026) — built, NOT tried in REAPER, NOT committed
+His request ("lets do the same for Scala tuning and MidiLog": the project should hold what it made, to take it on a USB stick). `Log_Export.lua` `watch()` writes into `<GetProjectPath("")>/MidiLogExports/` and falls back to REAPER's resource folder when the project has no folder. Nothing refers to an export afterwards, so there is no relink to build. The manual (`doc/MidiLog.odt`, two sentences) and this file are updated; the PDF `doc/MidiLog.pdf` is not regenerated. The live copy `~/.config/REAPER/Effects/tjingboem/MidiLog/Log_Export.lua` was identical to the repo copy before this change; it has to be copied there and the RUNNING watcher stopped and started again (or REAPER restarted), as described above.

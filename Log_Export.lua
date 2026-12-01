@@ -1111,7 +1111,10 @@ local function watch()
       local text = read_export_text(len)
       text = text .. build_diagrams(text)
 
-      local dir = reaper.GetResourcePath() .. "/MidiLogExports"
+      -- The exports go into the folder MidiLogExports INSIDE THE PROJECT'S FOLDER (1 Dec 2026, tjingboem: the project should hold
+      -- everything it made, so it can be taken on a USB stick). A project that has no folder yet falls back to REAPER's resource folder.
+      local proj = (reaper.GetProjectPath("") or ""):gsub("[/\\]+$", "")
+      local dir = (proj ~= "" and proj or reaper.GetResourcePath()) .. "/MidiLogExports"
       reaper.RecursiveCreateDirectory(dir, 0)
       local fname = dir .. "/midilog_" .. os.date("%Y%m%d_%H%M%S") .. ".txt"
 
